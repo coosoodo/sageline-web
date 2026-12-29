@@ -8,7 +8,7 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-xl">
       <nav className="container mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
-        <BrandLogo priority />
+        <BrandLogo />
         
         <div className="hidden md:flex items-center space-x-10 text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
           {MAIN_NAV.map(([item, href]) =>

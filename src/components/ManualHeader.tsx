@@ -1,8 +1,7 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { Clock, Tag } from 'lucide-react';
 
-import logoMark from '@/images/SageLine_Mark.png';
+import LogoMark from '@/components/LogoMark';
 
 export default function ManualHeader({
   version,
@@ -20,14 +19,12 @@ export default function ManualHeader({
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-xl">
       <div className="container mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
         <Link href="/" className="group flex flex-shrink-0 items-center space-x-3 cursor-pointer">
-          <div className="relative h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0">
-            <Image src={logoMark} alt="SAGE LINE 로고" fill sizes="40px" className="object-contain" />
-          </div>
+          <LogoMark className="h-9 w-9 flex-shrink-0 sm:h-11 sm:w-11" />
           <div className="flex flex-col leading-none">
-            <span className="whitespace-nowrap text-[16px] sm:text-[18px] font-black tracking-[0.08em] text-navy-700 group-hover:text-navy-500 transition-colors duration-300">
-              SAGE<span className="text-teal-500"> LINE</span>
+            <span className="whitespace-nowrap text-[17px] sm:text-[20px] font-extrabold tracking-[0.03em] text-navy-700 group-hover:text-navy-500 transition-colors duration-300">
+              SAGE<span className="text-teal-600"> LINE</span>
             </span>
-            <span className="whitespace-nowrap text-[8px] font-bold tracking-[0.25em] text-slate-500 uppercase mt-0.5">{subtitle}</span>
+            <span className="whitespace-nowrap text-[8px] sm:text-[9px] font-semibold tracking-[0.2em] text-slate-500 uppercase mt-1.5">{subtitle}</span>
           </div>
         </Link>
 

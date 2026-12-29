@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import LogoMark from '@/components/LogoMark';
 import { NAVER_CAFE_URL } from '@/lib/nav';
 import VisitorCounter from '@/components/VisitorCounter';
 
@@ -10,8 +11,9 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-start gap-12">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="text-2xl font-black tracking-[0.08em] text-navy-700">
-                SAGE<span className="text-teal-500"> LINE</span>
+              <LogoMark className="h-10 w-10 flex-shrink-0" />
+              <div className="text-2xl font-extrabold tracking-[0.03em] text-navy-700">
+                SAGE<span className="text-teal-600"> LINE</span>
               </div>
             </div>
             <p className="text-slate-500 max-w-sm text-sm font-light leading-relaxed">
