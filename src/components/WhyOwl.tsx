@@ -1,5 +1,6 @@
 import { AlertTriangle, ArrowDown, ArrowRight, Bot, Check, OctagonX } from 'lucide-react';
 import Reveal from '@/components/Reveal';
+import WaitThenBuy from '@/components/WaitThenBuy';
 
 // 왼쪽은 조건식, 오른쪽은 프로그램이 '전략 요약'에 실제로 보여 주는 문장이다.
 const TRANSLATIONS = [
@@ -52,6 +53,8 @@ export default function WhyOwl() {
             ))}
           </ul>
         </Reveal>
+
+        <WaitThenBuy />
 
         <div className="mt-6 grid gap-6 md:mt-8 md:grid-cols-3">
           <Reveal className={CARD}>
