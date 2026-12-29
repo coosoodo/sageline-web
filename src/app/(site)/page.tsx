@@ -14,6 +14,7 @@ import { NAVER_CAFE_URL } from '@/lib/nav';
 import { parseManual } from '@/lib/manual-utils';
 import { SITE_URL } from '@/lib/metadata';
 import { PRO_HIGHLIGHTS, PRO_UPDATE } from '@/content/pro-update';
+import { LITE_HISTORY } from '@/content/lite-history';
 import {
   ChevronRight,
   CandlestickChart,
@@ -122,25 +123,25 @@ const UPDATES: UpdateGroup[] = [
   },
   {
     product: '부엉이 트레이더 라이트',
-    version: 'v1.7.4',
-    date: '2026. 9. 26.',
-    href: '/manual-lite/1',
-    linkText: '설명서에서 자세히 보기',
+    version: LITE_HISTORY[0].version,
+    date: LITE_HISTORY[0].date,
+    href: '/updates/lite',
+    linkText: '지난 업데이트까지 보기',
     badgeClass: 'bg-navy-500/10 text-navy-600',
     dotClass: 'bg-navy-500',
     linkClass: 'text-navy-600 hover:text-navy-700',
     items: [
       {
-        title: '체결 내역 창',
-        desc: '지난 체결을 초 단위로 보고, 어느 조건검색 신호에서 나왔는지 맞춰 봅니다.',
+        title: '고점 대비 하락 손절 · 시간제한 청산',
+        desc: '올랐다가 밀리는 종목과 시간이 지나도 오르지 않는 종목을 정한 기준에 따라 정리합니다.',
       },
       {
-        title: 'KRX 애프터마켓 대응',
-        desc: '16:00 이후 더 좋은 호가로 주문하고, 당일청산을 20:00 전까지 미룹니다.',
+        title: '데이터 백업 · 복원',
+        desc: '계좌와 전략, 매매 기록을 암호화한 파일 하나로 다른 PC에 옮깁니다.',
       },
       {
-        title: 'HTS 매수 종목 자동 편입',
-        desc: 'HTS에서 산 종목을 지정한 전략으로 넘기고, 앱 밖에서 더 산 수량도 합칩니다.',
+        title: '주문 현황(미체결)',
+        desc: '걸려 있는 주문을 한곳에서 보고 취소하거나 가격을 정정합니다.',
       },
     ],
   },

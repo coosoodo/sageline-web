@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Check, ChevronDown, TriangleAlert } from 'lucide-react';
+import UpdateHistory from '@/components/UpdateHistory';
+import UpdateTabs from '@/components/UpdateTabs';
 import { pageMetadata } from '@/lib/metadata';
 import { PRO_CHANGES, PRO_FEATURES, PRO_NOTICES, PRO_UPDATE } from '@/content/pro-update';
 import { PRO_HISTORY } from '@/content/pro-history';
@@ -16,6 +18,7 @@ export default function UpdatesPage() {
   return (
     <div className="bg-white text-slate-600">
       <main className="container mx-auto max-w-5xl px-6 md:px-8 pt-32 pb-24">
+        <UpdateTabs current="pro" />
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <p className="text-sm font-bold text-teal-700">부엉이 트레이더 프로</p>
           <span className="rounded-full bg-teal-500/10 px-3 py-1 text-xs font-black text-teal-700">
@@ -94,30 +97,7 @@ export default function UpdatesPage() {
         <section id="history" className="mt-24 scroll-mt-20 border-t border-slate-100 pt-16">
           <h2 className="text-2xl font-black text-slate-900">지난 업데이트</h2>
           <p className="mt-3 text-sm text-slate-500 break-keep">주요 버전의 변경 사항입니다. 버전을 누르면 내용이 펼쳐집니다.</p>
-          <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
-            {PRO_HISTORY.map(({ version, date, title, items }) => (
-              <details key={version} className="group">
-                <summary className="flex cursor-pointer list-none items-center gap-4 py-5 [&::-webkit-details-marker]:hidden">
-                  <div className="flex flex-1 flex-col gap-1 md:flex-row md:items-center md:gap-6">
-                    <div className="flex items-center gap-3 md:w-52 md:shrink-0">
-                      <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700">{version}</span>
-                      <span className="text-xs text-slate-500">{date}</span>
-                    </div>
-                    <h3 className="font-bold text-slate-900 break-keep">{title}</h3>
-                  </div>
-                  <ChevronDown size={18} className="shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden />
-                </summary>
-                <ul className="space-y-4 pb-6 text-sm leading-relaxed md:pl-58">
-                  {items.map((item) => (
-                    <li key={item.title} className="break-keep">
-                      <p className="font-bold text-slate-800">{item.title}</p>
-                      <p className="mt-1">{item.desc}</p>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
+          <UpdateHistory entries={PRO_HISTORY} />
         </section>
       </main>
     </div>
