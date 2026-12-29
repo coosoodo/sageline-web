@@ -6,6 +6,7 @@ import Image from 'next/image';
 
 import Reveal from '@/components/Reveal';
 import HeroScreen from '@/components/HeroScreen';
+import WhyOwl from '@/components/WhyOwl';
 import fs from 'fs';
 import path from 'path';
 import { NAVER_CAFE_URL } from '@/lib/nav';
@@ -38,7 +39,7 @@ export const metadata: Metadata = pageMetadata({
   absolute: true,
   path: '/',
   description:
-    '키움증권 REST API 기반 주식 자동매매 프로그램 부엉이 트레이더 — 몇 가지만 정해 전략을 만들고, 손절·익절·트레일링 스탑으로 미리 정한 대로 사고팝니다. 모든 기능을 무료로 쓸 수 있습니다.',
+    '키움증권 REST API 기반 주식 자동매매 프로그램 부엉이 트레이더 — 내 전략이 언제 사고 언제 파는지 우리말로 알려 주고, 빠진 손절을 짚어 줍니다. 모든 기능을 무료로 쓸 수 있습니다.',
 });
 
 const START_STEPS = [
@@ -301,8 +302,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-slate-600 break-keep md:mt-10 md:text-2xl">
-              정해 둔 원칙대로 사고파는 키움증권 자동매매 프로그램,{' '}<br className="hidden md:block" />
-              <span className="font-semibold text-teal-700">부엉이 트레이더</span>를 무료로 사용하세요.
+              언제 사고 언제 파는지 우리말로 알려 주는 키움증권 자동매매,{' '}<br className="hidden md:block" />
+              <span className="font-semibold text-teal-700">부엉이 트레이더 프로</span>를 무료로 사용하세요.
             </p>
 
             <div className="mt-9 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
@@ -316,10 +317,10 @@ export default function HomePage() {
                 <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden />
               </a>
               <Link
-                href="/#start"
+                href="/#why"
                 className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-8 py-4 text-base font-bold text-slate-600 hover:border-teal-500/40 hover:text-teal-600 transition-all duration-300"
               >
-                어떻게 쓰는지 보기
+                무엇이 다른지 보기
               </Link>
             </div>
             <p className="mt-5 text-sm text-slate-500">Windows 10 · 11 (64비트) · 키움증권 계좌 필요 · 네이버 카페에서 배포</p>
@@ -330,6 +331,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <WhyOwl />
 
         {/* 시작하는 순서 */}
         <section id="start" className="container mx-auto max-w-7xl px-6 md:px-8 py-16 md:py-24 border-t border-slate-100 scroll-mt-20">
