@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Check, ChevronDown, TriangleAlert } from 'lucide-react';
 import { pageMetadata } from '@/lib/metadata';
-import { PRO_CHANGES, PRO_FEATURES, PRO_NOTICE, PRO_UPDATE } from '@/content/pro-update';
+import { PRO_CHANGES, PRO_FEATURES, PRO_NOTICES, PRO_UPDATE } from '@/content/pro-update';
 import { PRO_HISTORY } from '@/content/pro-history';
 
 export const metadata: Metadata = pageMetadata({
@@ -84,7 +84,11 @@ export default function UpdatesPage() {
 
         <div className="mt-12 flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900">
           <TriangleAlert size={18} className="mt-0.5 shrink-0" aria-hidden />
-          <p className="break-keep">{PRO_NOTICE}</p>
+          <div className="space-y-3">
+            {PRO_NOTICES.map((notice) => (
+              <p key={notice} className="break-keep">{notice}</p>
+            ))}
+          </div>
         </div>
 
         <section id="history" className="mt-24 scroll-mt-20 border-t border-slate-100 pt-16">
