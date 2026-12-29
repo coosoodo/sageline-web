@@ -2,8 +2,8 @@
 
 /** 배포한 뒤 version('v2.5.18')과 date('2027. 1. 5.')를 채운다. 비어 있으면 '출시 예정'으로 표시한다. */
 export const PRO_UPDATE: { version: string | null; date: string | null } = {
-  version: null,
-  date: null,
+  version: 'v2.5.18',
+  date: '2026. 12. 29.',
 };
 
 /** 첫 화면에 싣는 대표 기능 */
