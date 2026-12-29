@@ -10,6 +10,7 @@ import path from 'path';
 import { NAVER_CAFE_URL } from '@/lib/nav';
 import { parseManual } from '@/lib/manual-utils';
 import { SITE_URL } from '@/lib/metadata';
+import { PRO_HIGHLIGHTS, PRO_UPDATE } from '@/content/pro-update';
 import {
   ChevronRight,
   CandlestickChart,
@@ -76,6 +77,7 @@ type UpdateGroup = {
   version: string;
   date: string;
   href: string;
+  linkText: string;
   badgeClass: string;
   dotClass: string;
   linkClass: string;
@@ -85,32 +87,21 @@ type UpdateGroup = {
 const UPDATES: UpdateGroup[] = [
   {
     product: '부엉이 트레이더 프로',
-    version: 'v2.5.5',
-    date: '2026. 9. 29.',
-    href: '/manual/1',
+    version: PRO_UPDATE.version ?? '출시 예정',
+    date: PRO_UPDATE.date ?? '',
+    href: '/updates',
+    linkText: '화면과 함께 자세히 보기',
     badgeClass: 'bg-teal-500/10 text-teal-700',
     dotClass: 'bg-teal-500',
     linkClass: 'text-teal-700 hover:text-teal-800',
-    items: [
-      {
-        title: 'KRX 애프터마켓 대응',
-        desc: '20:00까지 매매하고, 정규장 미체결 매도를 애프터마켓으로 옮겨 다시 냅니다.',
-      },
-      {
-        title: '매매통계 · AI 판정 이력',
-        desc: '실현손익 · 승률 · MDD를 한눈에 보고, AI가 기각한 종목의 이후 등락까지 기록합니다.',
-      },
-      {
-        title: '보조지표 기간 · 승수 지정',
-        desc: '볼린저 밴드 · ATR 등을 전략에 맞게 조정하고 주봉 기준 지표도 씁니다.',
-      },
-    ],
+    items: PRO_HIGHLIGHTS,
   },
   {
     product: '부엉이 트레이더 라이트',
     version: 'v1.7.4',
     date: '2026. 9. 26.',
     href: '/manual-lite/1',
+    linkText: '설명서에서 자세히 보기',
     badgeClass: 'bg-navy-500/10 text-navy-600',
     dotClass: 'bg-navy-500',
     linkClass: 'text-navy-600 hover:text-navy-700',
@@ -527,7 +518,7 @@ export default function HomePage() {
                   href={group.href}
                   className={`mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] transition-colors group/link ${group.linkClass}`}
                 >
-                  설명서에서 자세히 보기
+                  {group.linkText}
                   <ChevronRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
                 </Link>
               </Reveal>

@@ -12,7 +12,7 @@ function manualRoutes(file: string, basePath: string) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ['', '/privacy', '/terms', '/manual', '/manual-lite'];
+  const staticRoutes = ['', '/updates', '/privacy', '/terms', '/manual', '/manual-lite'];
   const manualPages = [
     ...manualRoutes('manual.md', '/manual'),
     ...manualRoutes('manual-lite.md', '/manual-lite'),
