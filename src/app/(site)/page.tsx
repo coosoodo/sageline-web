@@ -2,9 +2,10 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 
 import Reveal from '@/components/Reveal';
-import HeroMockup from '@/components/HeroMockup';
+import HeroScreen from '@/components/HeroScreen';
 import fs from 'fs';
 import path from 'path';
 import { NAVER_CAFE_URL } from '@/lib/nav';
@@ -37,16 +38,37 @@ export const metadata: Metadata = pageMetadata({
   absolute: true,
   path: '/',
   description:
-    '키움증권 REST API 기반 주식 자동매매 프로그램 부엉이 트레이더 — AI 매수의견 판정, 외부 매매신호 연동, 손절·익절·트레일링 스탑까지. 데이터 기반의 통찰력과 전략적 기술로 개인 투자자의 성공을 설계하는 파트너, 세이지라인입니다.',
+    '키움증권 REST API 기반 주식 자동매매 프로그램 부엉이 트레이더 — 몇 가지만 정해 전략을 만들고, 손절·익절·트레일링 스탑으로 미리 정한 대로 사고팝니다. 모든 기능을 무료로 쓸 수 있습니다.',
 });
 
+const START_STEPS = [
+  {
+    title: '몇 가지만 고릅니다',
+    desc: '조건검색식과 금액, 익절 · 손절 비율을 정하면 매수와 매도가 갖춰진 전략 초안이 만들어집니다.',
+    image: { src: '/images/home/step-create.webp', width: 878, height: 585 },
+    alt: '간단히 만들기 창. 조건검색식과 종목당 금액, 동시에 매매할 종목 수를 고른다.',
+  },
+  {
+    title: '문장으로 확인합니다',
+    desc: '언제 사고 언제 파는지 우리말로 풀어 보여 줍니다. 빠진 손절 같은 실수도 저장하기 전에 알려 줍니다.',
+    image: { src: '/images/home/step-check.webp', width: 878, height: 585 },
+    alt: '익절과 손절 비율 아래에 이렇게 매매합니다라는 설명이 문장으로 나온다.',
+  },
+  {
+    title: '켜 두고 지켜봅니다',
+    desc: '모의투자로 먼저 확인하세요. 종목별 손익은 목록에서 보고, 필요하면 전체 정지로 한 번에 멈춥니다.',
+    image: { src: '/images/home/step-run.webp', width: 1277, height: 850 },
+    alt: '진행 중 매매작업 목록. 종목마다 보유수량과 손익률, 실현손익이 나온다.',
+  },
+];
+
 const FULL_FEATURES = [
-  'AI 매수의견 판정 — 매수 직전 ChatGPT · Gemini 재검증',
-  '조건검색식 · 사용자 정의 · 단일종목 자동매매',
-  '일봉 · 주봉 보조지표 조건식 — 기간 · 승수 직접 지정',
-  'KRX 애프터마켓(~20:00) 대응 · 미체결 매도 이전',
-  '외부 프로그램 매매신호 수신 (REST API)',
-  '매매통계 · AI 판정 이력 · 자동매매 수익률 조회',
+  '간단히 만들기 — 몇 가지만 정하면 전략 초안 완성',
+  '조건검색식 · 단일종목 · 외부 신호 자동매매',
+  '보조지표 조건식 — 이동평균 · 볼린저 · 일목 · ATR',
+  'AI 매수의견 판정 — 매수 직전 ChatGPT · Gemini 확인',
+  '전체 정지 · 일일 손실 한도로 새 매수 차단',
+  '매매 통계 · 수익률 조회 · 데이터 백업과 PC 이동',
 ];
 
 const LITE_FEATURES = [
@@ -257,23 +279,19 @@ export default function HomePage() {
 
       <main className="flex-grow">
         {/* 1. Hero 섹션 */}
-        <section className="relative flex flex-col items-center justify-center overflow-hidden px-6 pt-32 pb-16 md:pt-40 md:pb-28 lg:pt-52 lg:pb-36">
+        <section className="relative flex flex-col items-center justify-center overflow-hidden px-6 pt-28 pb-16 md:pt-36 md:pb-24 lg:pt-40 lg:pb-28">
           <div className="absolute top-0 left-1/2 -z-10 h-[600px] w-[800px] -translate-x-1/2 rounded-full bg-teal-600/10 blur-[140px]" />
           <div className="absolute bottom-0 right-0 -z-10 h-[400px] w-[500px] rounded-full bg-navy-500/5 blur-[120px]" />
 
-          <div className="container mx-auto max-w-5xl text-center">
-            <div className="mb-10 flex flex-wrap items-center justify-center gap-3">
-              <div className="inline-flex items-center space-x-2 rounded-full border border-teal-500/20 bg-teal-500/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.3em] text-teal-700">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
-                </span>
-                <span>Data-Driven Strategy Partner</span>
-              </div>
-              <span className="inline-flex items-center rounded-full bg-teal-700 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.3em] text-white shadow-sm shadow-teal-700/30">
-                100% 무료
-              </span>
-            </div>
+          <div className="container mx-auto max-w-6xl text-center">
+            <Link
+              href="/updates"
+              className="group mb-8 inline-flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-500/5 py-1.5 pl-1.5 pr-4 text-xs font-bold text-teal-700 transition-colors hover:border-teal-500/40 md:mb-10"
+            >
+              <span className="rounded-full bg-teal-700 px-3 py-1 text-white">{PRO_UPDATE.version ?? 'NEW'}</span>
+              새로워진 부엉이 트레이더 프로
+              <ChevronRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
 
             <h1 className="text-5xl md:text-8xl font-black tracking-[-0.04em] text-slate-900 leading-[1.05]">
               현명한 선택,<br />
@@ -282,36 +300,73 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="mt-8 md:mt-12 text-lg md:text-2xl text-slate-500 max-w-3xl mx-auto leading-relaxed font-light">
-              <span className="text-slate-900 font-semibold italic">SAGELINE</span>은
-              기관의 영역이었던 알고리즘 자동매매를{' '}<br className="hidden md:block" />
-              개인 투자자의 책상 위로 가져왔습니다.
-              <span className="text-teal-700 font-medium"> 부엉이 트레이더</span>와 함께 시작하세요.
+            <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-slate-600 break-keep md:mt-10 md:text-2xl">
+              정해 둔 원칙대로 사고파는 키움증권 자동매매 프로그램,{' '}<br className="hidden md:block" />
+              <span className="font-semibold text-teal-700">부엉이 트레이더</span>를 무료로 사용하세요.
             </p>
 
-            <div className="mt-10 md:mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/#products"
-                className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-8 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white hover:bg-slate-800 transition-all duration-300 shadow-xl shadow-slate-900/10"
-              >
-                제품 살펴보기
-                <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
+            <div className="mt-9 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <a
                 href={NAVER_CAFE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-8 py-4 text-sm font-bold uppercase tracking-[0.15em] text-slate-600 hover:border-teal-500/40 hover:text-teal-600 transition-all duration-300"
+                className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-8 py-4 text-base font-bold text-white hover:bg-slate-800 transition-all duration-300 shadow-xl shadow-slate-900/10"
               >
-                커뮤니티
+                무료 다운로드
+                <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden />
               </a>
+              <Link
+                href="/#start"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-8 py-4 text-base font-bold text-slate-600 hover:border-teal-500/40 hover:text-teal-600 transition-all duration-300"
+              >
+                어떻게 쓰는지 보기
+              </Link>
             </div>
+            <p className="mt-5 text-sm text-slate-500">Windows 10 · 11 (64비트) · 키움증권 계좌 필요 · 네이버 카페에서 배포</p>
 
             {/* 첫 화면에 걸리므로 등장 효과 없이 바로 보인다 */}
-            <div className="mt-16 md:mt-24">
-              <HeroMockup />
+            <div className="mt-12 md:mt-16">
+              <HeroScreen />
             </div>
           </div>
+        </section>
+
+        {/* 시작하는 순서 */}
+        <section id="start" className="container mx-auto max-w-7xl px-6 md:px-8 py-16 md:py-24 border-t border-slate-100 scroll-mt-20">
+          <Reveal className="text-center mb-12 md:mb-16">
+            <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-6">
+              처음이어도, <span className="text-teal-600">세 단계면 됩니다</span>
+            </h2>
+            <p className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto break-keep">
+              코딩도 수식도 없이 첫 전략을 만들 수 있습니다. 익숙해지면 조건을 하나씩 더해 나가세요.
+            </p>
+          </Reveal>
+          <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+            {START_STEPS.map((step, i) => (
+              <li key={step.title}>
+                <Reveal delay={i * 100}>
+                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#f7f9fb] shadow-sm">
+                    <Image
+                      src={step.image.src}
+                      width={step.image.width}
+                      height={step.image.height}
+                      alt={step.alt}
+                      sizes="(min-width: 1280px) 390px, (min-width: 768px) 33vw, 100vw"
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  <h3 className="mt-6 flex items-center gap-3 text-xl font-black text-slate-900">
+                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-teal-700 text-sm text-white">{i + 1}</span>
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-slate-600 break-keep">{step.desc}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10 text-center text-sm text-slate-500 break-keep">
+            부엉이 트레이더 프로의 화면입니다. 종목 · 금액 · 비율은 예시이며 추천이 아닙니다.
+          </p>
         </section>
 
         {/* 2. Products 섹션 */}
@@ -321,11 +376,11 @@ export default function HomePage() {
               <span>Our Products</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-6">
-              누구나 쓸 수 있는 <span className="text-teal-600">퀀트 투자</span>
+              나에게 맞는 <span className="text-teal-600">부엉이 고르기</span>
             </h2>
             <p className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto font-light">
-              키움증권 REST API 기반의 주식 자동매매 프로그램. <br className="hidden md:block" />
-              투자 스타일에 맞는 부엉이를 선택하세요.
+              전략을 직접 설계하려면 프로, <br className="hidden md:block" />
+              조건검색식으로 가볍게 시작하려면 라이트를 선택하세요.
             </p>
           </Reveal>
 
@@ -372,9 +427,9 @@ export default function HomePage() {
                 </div>
               </div>
               <p className="text-sm text-slate-500 leading-relaxed font-light mb-8">
-                자동매매부터 차트 · 기술 지표, 실시간 시세, 조건검색까지 갖춘 종합 트레이딩 스위트입니다.
-                코딩 없이 조건식 편집기만으로 나만의 매매 전략을 설계하고 자동으로 실행합니다.
-                매수 직전 AI에게 의견을 묻는 판정 단계와 외부 신호 연동을 갖췄고, KRX 애프터마켓이 끝나는 20:00까지 매매합니다.
+                처음에는 몇 가지만 골라 시작하고, 익숙해지면 분할 매수와 보조지표 조건까지 직접 설계합니다.
+                매수 직전 AI에게 의견을 묻거나 외부 프로그램의 신호로 매매할 수 있고,
+                KRX 애프터마켓이 끝나는 20:00까지 매매합니다.
               </p>
               <ul className="space-y-2.5 md:space-y-3 mb-8">
                 {FULL_FEATURES.map((f) => (
@@ -548,7 +603,7 @@ export default function HomePage() {
               <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500/10 to-navy-500/10 text-teal-600">
                 <Workflow size={22} />
               </div>
-              <h3 className="text-2xl font-black text-slate-900 mb-4">전략 자동화 엔진</h3>
+              <h3 className="text-2xl font-black text-slate-900 mb-4">신호부터 주문까지 자동으로</h3>
               <p className="text-sm text-slate-500 leading-relaxed font-light mb-8 md:mb-10 max-w-lg">
                 키움 조건검색식 신호를 실시간으로 받아 매수·매도 주문까지 사람의 개입 없이 실행합니다.
                 코딩 없이 편집기만으로 전략을 완성합니다.
@@ -587,7 +642,7 @@ export default function HomePage() {
               </div>
               <h3 className="text-lg font-black text-slate-900 mb-3">리스크 관리</h3>
               <p className="text-sm text-slate-500 leading-relaxed font-light mb-5">
-                계좌를 지키는 매도 전략을 시스템이 대신 지켜봅니다.
+                손절과 익절을 시스템이 대신 지켜봅니다. 프로는 하루 손실이 한도에 닿으면 새 자동 매수를 막고, 버튼 하나로 모든 전략을 멈춥니다.
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {['손절', '익절', '트레일링 스탑', '분할매매', '이익보존'].map((t) => (
@@ -604,7 +659,7 @@ export default function HomePage() {
               </div>
               <h3 className="text-lg font-black text-slate-900 mb-3">차트 · 기술 지표</h3>
               <p className="text-sm text-slate-500 leading-relaxed font-light">
-                분봉 · 일봉 · 업종 차트와 피벗 · 볼린저밴드 · 일목균형표 등 기술적 지표로 시장의 흐름을 읽습니다.
+                분봉 · 일봉 · 업종 차트 데이터와 피벗 · 볼린저밴드 · 일목균형표를 조회하고, 이동평균 · ATR 같은 지표를 매매 조건으로 씁니다.
               </p>
             </Reveal>
 
@@ -621,7 +676,7 @@ export default function HomePage() {
                 <span className="font-semibold text-slate-700"> 판정만 기록하고 매수는 그대로 두는 Shadow 모드</span>로 먼저 관찰해 볼 수 있습니다.
               </p>
               <div className="flex flex-wrap gap-1.5">
-                {['ChatGPT', 'Gemini', '프롬프트 프리셋 5종', 'Shadow 모드', 'AI 판정 이력', '일일 호출 한도'].map((t) => (
+                {['ChatGPT', 'Gemini', '프롬프트 프리셋 5종', 'Shadow 모드', 'AI 판정 이력', '하루 호출 한도'].map((t) => (
                   <span key={t} className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-600">{t}</span>
                 ))}
               </div>
@@ -687,7 +742,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 text-xs">
                     <span className="rounded-md bg-teal-500/10 px-2 py-1 font-black text-teal-600">전략</span>
-                    <span className="font-bold text-slate-600">[익절] 목표 수익률 도달 — 전량 매도 완료 (+3.2%)</span>
+                    <span className="font-bold text-slate-600">[익절] 정한 비율 도달 — 전량 매도 완료</span>
                   </div>
                 </div>
               </div>
