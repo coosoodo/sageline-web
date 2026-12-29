@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Reveal from '@/components/Reveal';
 import HeroScreen from '@/components/HeroScreen';
 import WhyOwl from '@/components/WhyOwl';
+import BuyerChecklist from '@/components/BuyerChecklist';
 import fs from 'fs';
 import path from 'path';
 import { NAVER_CAFE_URL } from '@/lib/nav';
@@ -372,6 +373,8 @@ export default function HomePage() {
           </p>
         </section>
 
+        <BuyerChecklist />
+
         {/* 2. Products 섹션 */}
         <section id="products" className="container mx-auto max-w-7xl px-6 md:px-8 py-16 md:py-24 border-t border-slate-100 scroll-mt-20">
           <Reveal className="text-center mb-12 md:mb-20">
@@ -419,7 +422,7 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-20">
             {/* 부엉이 트레이더 프로 */}
             <Reveal id="owl-trader" className="group relative h-full scroll-mt-24 rounded-3xl border border-slate-100 bg-slate-50/50 p-7 md:p-10 hover:border-teal-500/30 hover:shadow-lg hover:shadow-teal-500/5 transition-all duration-300">
-              <div className="absolute top-8 right-8 rounded-full bg-teal-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-teal-700">
+              <div className="absolute top-8 right-8 hidden rounded-full sm:block bg-teal-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-teal-700">
                 All-in-One
               </div>
               <div className="flex items-center gap-4 mb-8">
@@ -452,7 +455,7 @@ export default function HomePage() {
 
             {/* 부엉이 트레이더 라이트 */}
             <Reveal id="owl-trader-lite" delay={150} className="group relative h-full scroll-mt-24 rounded-3xl border border-slate-100 bg-slate-50/50 p-7 md:p-10 hover:border-navy-500/30 hover:shadow-lg hover:shadow-navy-500/5 transition-all duration-300">
-              <div className="absolute top-8 right-8 rounded-full bg-navy-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-navy-600">
+              <div className="absolute top-8 right-8 hidden rounded-full sm:block bg-navy-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-navy-600">
                 Light &amp; Fast
               </div>
               <div className="flex items-center gap-4 mb-8">
